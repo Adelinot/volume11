@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://dh5pbg0gqw2n6"]
+
+[ext_resource type="Script" uid="uid://fmr35g7g5s03" path="res://note_projectile.gd" id="1_wilxq"]
+[ext_resource type="Texture2D" uid="uid://6qwak76uccfm" path="res://note.png" id="2_po80w"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_mfoif"]
+radius = 12.0
+
+[node name="NoteProjectile" type="Area2D" unique_id=1266745368]
+script = ExtResource("1_wilxq")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1269227779]
+scale = Vector2(2, 2)
+shape = SubResource("CircleShape2D_mfoif")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1911750636]
+scale = Vector2(2, 2)
+texture = ExtResource("2_po80w")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

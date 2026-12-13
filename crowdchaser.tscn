@@ -1,0 +1,93 @@
+[gd_scene format=3 uid="uid://dr55m7ixgvkqh"]
+
+[ext_resource type="Script" uid="uid://c6kwj8wc4vwnn" path="res://crowdchaser.gd" id="1_nep3u"]
+[ext_resource type="Texture2D" uid="uid://dq8t0w0u1xcb2" path="res://drone.png" id="2_0h5sx"]
+[ext_resource type="Shader" uid="uid://dmafeerkysw4t" path="res://hitflash.gdshader" id="2_s0d5q"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_mfoif"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_d7nti"]
+shader = ExtResource("2_s0d5q")
+shader_parameter/flash_amount = 0.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s0d5q"]
+atlas = ExtResource("2_0h5sx")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d7nti"]
+atlas = ExtResource("2_0h5sx")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_05qdx"]
+atlas = ExtResource("2_0h5sx")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n8n2r"]
+atlas = ExtResource("2_0h5sx")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5v3cn"]
+atlas = ExtResource("2_0h5sx")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jo1gi"]
+atlas = ExtResource("2_0h5sx")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qxswu"]
+atlas = ExtResource("2_0h5sx")
+region = Rect2(192, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_mfoif"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s0d5q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d7nti")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_05qdx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n8n2r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5v3cn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jo1gi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qxswu")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 8.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mfoif"]
+
+[node name="Crowdchaser" type="CharacterBody2D" unique_id=1600696964]
+script = ExtResource("1_nep3u")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=138178808]
+position = Vector2(0, 4)
+scale = Vector2(3, 3)
+shape = SubResource("CapsuleShape2D_mfoif")
+
+[node name="VisualPivot" type="Node2D" parent="." unique_id=710354305]
+
+[node name="Sprite" type="AnimatedSprite2D" parent="VisualPivot" unique_id=422653185 groups=["enemies"]]
+material = SubResource("ShaderMaterial_d7nti")
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_mfoif")
+frame_progress = 0.9133875
+
+[node name="Hitbox" type="Area2D" parent="VisualPivot" unique_id=1968138103]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="VisualPivot/Hitbox" unique_id=1902876466]
+position = Vector2(65, 12)
+scale = Vector2(3, 3)
+shape = SubResource("RectangleShape2D_mfoif")

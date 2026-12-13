@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://dr5mvwrxv0wn4"]
+
+[ext_resource type="Script" uid="uid://dr6pbe7a1s38b" path="res://main_menu.gd" id="1_jix8l"]
+[ext_resource type="Texture2D" uid="uid://dhe0g7sgve6yo" path="res://title.png" id="2_glbon"]
+[ext_resource type="Texture2D" uid="uid://b2fftwx73ord4" path="res://backgroundcity.png" id="3_nlkkf"]
+[ext_resource type="Texture2D" uid="uid://d3u1x0xengwwt" path="res://playbuttin.png" id="4_qe12f"]
+
+[node name="MainMenu" type="Control" unique_id=1810048465]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_jix8l")
+
+[node name="Title" type="Sprite2D" parent="." unique_id=1738130597]
+position = Vector2(532, 330)
+texture = ExtResource("2_glbon")
+
+[node name="Backgroundcity" type="Sprite2D" parent="." unique_id=1157098329]
+z_index = -1
+position = Vector2(569, 294)
+scale = Vector2(1.2, 1)
+texture = ExtResource("3_nlkkf")
+
+[node name="Play" type="TextureButton" parent="." unique_id=2022958204]
+layout_mode = 0
+offset_left = 459.0
+offset_top = 259.0
+offset_right = 1009.0
+offset_bottom = 509.0
+texture_normal = ExtResource("4_qe12f")
+
+[connection signal="pressed" from="Play" to="." method="_on_play_pressed"]

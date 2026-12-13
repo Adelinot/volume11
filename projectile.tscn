@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://4ovlpvq8atbe"]
+
+[ext_resource type="Script" uid="uid://vhkmgc30h8nh" path="res://projectile.gd" id="1_qxf0c"]
+[ext_resource type="Texture2D" uid="uid://dnukrlplf7cgl" path="res://bulletglow.png" id="2_dgwo2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mfoif"]
+size = Vector2(14, 9)
+
+[node name="Projectile" type="Area2D" unique_id=1246923483]
+script = ExtResource("1_qxf0c")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2015726803]
+texture = ExtResource("2_dgwo2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=149339107]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_mfoif")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

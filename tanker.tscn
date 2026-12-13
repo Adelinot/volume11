@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://dfagnry4o6a52"]
+
+[ext_resource type="Texture2D" uid="uid://lksj16exn0v0" path="res://tanker.png" id="1_6cavn"]
+[ext_resource type="Script" uid="uid://brssgo148w4kt" path="res://tanker.gd" id="1_adavo"]
+[ext_resource type="Shader" uid="uid://dmafeerkysw4t" path="res://hitflash.gdshader" id="2_chcab"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_chcab"]
+shader = ExtResource("2_chcab")
+shader_parameter/flash_amount = 0.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_adavo"]
+atlas = ExtResource("1_6cavn")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_chcab"]
+atlas = ExtResource("1_6cavn")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x8in5"]
+atlas = ExtResource("1_6cavn")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dnj8c"]
+atlas = ExtResource("1_6cavn")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_mfoif"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_adavo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_chcab")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x8in5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dnj8c")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sy6bt"]
+size = Vector2(36, 45)
+
+[node name="Tanker" type="CharacterBody2D" unique_id=1789412461 groups=["tankers"]]
+collision_layer = 3
+script = ExtResource("1_adavo")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=627479673]
+material = SubResource("ShaderMaterial_chcab")
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_mfoif")
+frame_progress = 0.18743101
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1316800576]
+position = Vector2(0, 1.5)
+scale = Vector2(3, 3)
+shape = SubResource("RectangleShape2D_sy6bt")

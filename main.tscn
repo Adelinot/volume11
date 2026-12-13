@@ -1,0 +1,203 @@
+[gd_scene format=4 uid="uid://dsuq6rdo1prk8"]
+
+[ext_resource type="Texture2D" uid="uid://b2fftwx73ord4" path="res://backgroundcity.png" id="1_efxa6"]
+[ext_resource type="PackedScene" uid="uid://b6f7aa8vpyyrf" path="res://player.tscn" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://dr55m7ixgvkqh" path="res://crowdchaser.tscn" id="2_0xm2m"]
+[ext_resource type="Texture2D" uid="uid://cubo23ro3ygs4" path="res://crank.png" id="2_4c57u"]
+[ext_resource type="Texture2D" uid="uid://bnt860pylyjjn" path="res://tile.png" id="3_h2yge"]
+[ext_resource type="Texture2D" uid="uid://e1gbsm7d7p77" path="res://energybar.png" id="3_ycdy4"]
+[ext_resource type="Texture2D" uid="uid://his5506dog5i" path="res://energybarfill.png" id="4_w48qg"]
+[ext_resource type="PackedScene" uid="uid://msjjjgbu25ib" path="res://orb.tscn" id="5_272bh"]
+[ext_resource type="PackedScene" uid="uid://bjkg7fyuhuvfi" path="res://shooter.tscn" id="6_5vw27"]
+[ext_resource type="PackedScene" uid="uid://4ovlpvq8atbe" path="res://projectile.tscn" id="7_5vw27"]
+[ext_resource type="PackedScene" uid="uid://dfagnry4o6a52" path="res://tanker.tscn" id="7_kek77"]
+[ext_resource type="Script" uid="uid://xcf8dcp56we6" path="res://node.gd" id="8_5vw27"]
+[ext_resource type="Shader" uid="uid://bklccdtf8vq3p" path="res://negative.gdshader" id="9_kek77"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_efxa6"]
+atlas = ExtResource("2_4c57u")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dg77c"]
+atlas = ExtResource("2_4c57u")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ycdy4"]
+atlas = ExtResource("2_4c57u")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w48qg"]
+atlas = ExtResource("2_4c57u")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_mfoif"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_efxa6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dg77c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ycdy4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w48qg")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 0.0
+}]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_1bvp3"]
+texture = ExtResource("3_h2yge")
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:1/0 = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:1/0 = 0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+
+[sub_resource type="TileSet" id="TileSet_sy6bt"]
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_1bvp3")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mfoif"]
+shader = ExtResource("9_kek77")
+shader_parameter/invert_amount = 0.0
+
+[sub_resource type="Environment" id="Environment_mfoif"]
+background_mode = 1
+background_color = Color(0.29851845, 0.0009982318, 0.6651735, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.25696048, 0.0005994204, 0.6326442, 1)
+reflected_light_source = 1
+glow_enabled = true
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ycdy4"]
+size = Vector2(22, 646)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_w48qg"]
+size = Vector2(35, 459)
+
+[node name="Main" type="Node2D" unique_id=54389059]
+
+[node name="Backgroundcity" type="Sprite2D" parent="." unique_id=917238750]
+z_index = -5
+position = Vector2(616, 230)
+scale = Vector2(1.25, 1)
+texture = ExtResource("1_efxa6")
+
+[node name="Player" parent="." unique_id=1041745165 node_paths=PackedStringArray("camera", "bass_drop_flash") groups=["player"] instance=ExtResource("1_ig7tw")]
+position = Vector2(574, 188)
+scale = Vector2(3, 3)
+camera = NodePath("../Camera2D")
+bass_drop_flash = NodePath("../BassDrop/ColorRect")
+
+[node name="Hud" type="CanvasLayer" parent="." unique_id=880033290]
+
+[node name="ProgressBar" type="TextureProgressBar" parent="Hud" unique_id=1773904275]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -440.0
+offset_top = -606.0
+offset_right = -94.0
+offset_bottom = -542.0
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(2, 2)
+texture_over = ExtResource("3_ycdy4")
+texture_progress = ExtResource("4_w48qg")
+
+[node name="Wave" type="Label" parent="Hud" unique_id=1712091342]
+offset_left = 326.0
+offset_top = 12.0
+offset_right = 466.0
+offset_bottom = 85.0
+
+[node name="crank" type="AnimatedSprite2D" parent="Hud" unique_id=725228862]
+position = Vector2(101, 97)
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_mfoif")
+
+[node name="ColorRect" type="ColorRect" parent="Hud" unique_id=85282689]
+offset_right = 1152.0
+offset_bottom = 648.0
+color = Color(0.057663366, 7.196751e-05, 0.1468434, 1)
+
+[node name="Label" type="Label" parent="Hud/ColorRect" unique_id=1430358955]
+layout_mode = 0
+offset_left = 136.0
+offset_top = -62.0
+offset_right = 964.0
+offset_bottom = 719.0
+theme_override_colors/font_color = Color(1, 0, 1, 1)
+theme_override_font_sizes/font_size = 112
+text = "YOU LOST
+relaod the 
+page to play
+ again"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=2092619292]
+position = Vector2(574, 326)
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=161233241]
+position = Vector2(0, 73)
+scale = Vector2(3, 3)
+tile_map_data = PackedByteArray("AAAAAAoAAAAAAAAAAAABAAoAAAAAAAAAAAACAAoAAAAAAAAAAAADAAoAAAAAAAAAAAAEAAoAAAAAAAAAAAAFAAoAAAAAAAAAAAAGAAoAAAAAAAAAAAAHAAoAAAAAAAAAAAAIAAoAAAAAAAAAAAAJAAoAAAAAAAAAAAAKAAoAAAAAAAAAAAALAAoAAAAAAAAAAAAMAAoAAAAAAAAAAAANAAoAAAAAAAAAAAAOAAoAAAAAAAAAAAAPAAoAAAAAAAAAAAAQAAoAAAAAAAAAAAARAAoAAAAAAAAAAAASAAoAAAAAAAAAAAATAAoAAAAAAAAAAAAUAAoAAAAAAAAAAAAVAAoAAAAAAAAAAAAWAAoAAAAAAAAAAAAXAAoAAAAAAAAAAAAMAA0AAAABAAEAAAAMAAwAAAABAAEAAAAMAAsAAAABAAEAAAALAAsAAAABAAEAAAAKAAsAAAABAAEAAAAJAAsAAAABAAEAAAAIAAsAAAABAAEAAAAHAAsAAAABAAEAAAAGAAsAAAABAAEAAAAFAAsAAAABAAEAAAAEAAsAAAABAAEAAAADAAsAAAABAAEAAAACAAsAAAABAAEAAAABAAsAAAABAAEAAAAAAAsAAAABAAEAAAAAAAwAAAABAAEAAAAAAA0AAAABAAEAAAABAA0AAAABAAEAAAABAAwAAAABAAEAAAACAAwAAAABAAEAAAACAA0AAAABAAEAAAADAA0AAAABAAEAAAADAAwAAAABAAEAAAAEAAwAAAABAAEAAAAEAA0AAAABAAEAAAAFAA0AAAABAAEAAAAFAAwAAAABAAEAAAAGAAwAAAABAAEAAAAGAA0AAAABAAEAAAAHAA0AAAABAAEAAAAHAAwAAAABAAEAAAAIAAwAAAABAAEAAAAIAA0AAAABAAEAAAAJAA0AAAABAAEAAAAJAAwAAAABAAEAAAAKAAwAAAABAAEAAAAKAA0AAAABAAEAAAALAA0AAAABAAEAAAALAAwAAAABAAEAAAANAA0AAAABAAEAAAANAAwAAAABAAEAAAANAAsAAAABAAEAAAAOAAsAAAABAAEAAAAOAAwAAAABAAEAAAAOAA0AAAABAAEAAAAPAA0AAAABAAEAAAAPAAwAAAABAAEAAAAPAAsAAAABAAEAAAAQAAsAAAABAAEAAAAQAAwAAAABAAEAAAAQAA0AAAABAAEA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")
+tile_set = SubResource("TileSet_sy6bt")
+
+[node name="WaveManager" type="Node" parent="." unique_id=25162547 node_paths=PackedStringArray("player", "spawn_points", "wave_label")]
+process_mode = 3
+script = ExtResource("8_5vw27")
+player = NodePath("../Player")
+spawn_points = [NodePath("../SpawnPoints/Marker2D"), NodePath("../SpawnPoints/Marker2D2")]
+chaser_scene = ExtResource("2_0xm2m")
+shooter_scene = ExtResource("6_5vw27")
+tanker_scene = ExtResource("7_kek77")
+projectile_scene = ExtResource("7_5vw27")
+energy_orb_scene = ExtResource("5_272bh")
+wave_label = NodePath("../Hud/Wave")
+
+[node name="SpawnPoints" type="Node2D" parent="." unique_id=1702700969]
+
+[node name="Marker2D" type="Marker2D" parent="SpawnPoints" unique_id=242798453]
+position = Vector2(-12, 395)
+
+[node name="Marker2D2" type="Marker2D" parent="SpawnPoints" unique_id=728933385]
+position = Vector2(1178, 395)
+
+[node name="BassDrop" type="CanvasLayer" parent="." unique_id=1608925876]
+
+[node name="ColorRect" type="ColorRect" parent="BassDrop" unique_id=1629028111]
+material = SubResource("ShaderMaterial_mfoif")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=157765640]
+environment = SubResource("Environment_mfoif")
+
+[node name="DirectionalLight2D" type="DirectionalLight2D" parent="." unique_id=449927224]
+color = Color(0.4627451, 0, 1, 1)
+energy = 0.5
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1874444430]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1963820986]
+position = Vector2(-112, 236)
+shape = SubResource("RectangleShape2D_ycdy4")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=394745471]
+position = Vector2(1256, 333)
+shape = SubResource("RectangleShape2D_w48qg")

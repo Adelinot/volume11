@@ -1,0 +1,97 @@
+[gd_scene format=3 uid="uid://msjjjgbu25ib"]
+
+[ext_resource type="Texture2D" uid="uid://cnsdhpii6f4wa" path="res://orb.png" id="1_ogqpy"]
+[ext_resource type="Script" uid="uid://c8eshvlswg7jb" path="res://orb.gd" id="1_xdlj8"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_2qvkr"]
+friction = 0.3
+bounce = 0.65
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xdlj8"]
+atlas = ExtResource("1_ogqpy")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2qvkr"]
+atlas = ExtResource("1_ogqpy")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vx8ir"]
+atlas = ExtResource("1_ogqpy")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_73urv"]
+atlas = ExtResource("1_ogqpy")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3niym"]
+atlas = ExtResource("1_ogqpy")
+region = Rect2(96, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jg7xi"]
+atlas = ExtResource("1_ogqpy")
+region = Rect2(112, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sdbt5"]
+atlas = ExtResource("1_ogqpy")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pbj6m"]
+atlas = ExtResource("1_ogqpy")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_mfoif"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xdlj8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2qvkr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vx8ir")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_73urv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3niym")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jg7xi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sdbt5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pbj6m")
+}],
+"loop": 1,
+"name": &"glow",
+"speed": 12.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_mfoif"]
+radius = 8.062258
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_sy6bt"]
+radius = 12.0
+
+[node name="orb" type="RigidBody2D" unique_id=30049879]
+physics_material_override = SubResource("PhysicsMaterial_2qvkr")
+script = ExtResource("1_xdlj8")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1047406766]
+sprite_frames = SubResource("SpriteFrames_mfoif")
+animation = &"glow"
+frame_progress = 0.61941624
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1044761737]
+shape = SubResource("CircleShape2D_mfoif")
+
+[node name="PickupArea" type="Area2D" parent="." unique_id=1633495127]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PickupArea" unique_id=1914341701]
+shape = SubResource("CircleShape2D_sy6bt")
+
+[connection signal="body_entered" from="PickupArea" to="." method="_on_pickup_area_body_entered"]
